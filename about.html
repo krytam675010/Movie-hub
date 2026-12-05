@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About &amp; Team | Movie Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ==================== NAVIGATION BAR ==================== -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-icon" aria-hidden="true">&#127916;</span>
+        Movie<span>Hub</span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="browse.html" class="nav-link">Browse Movies</a></li>
+          <li>
+            <a href="favorites.html" class="nav-link">
+              Watchlist <span class="fav-badge">0</span>
+            </a>
+          </li>
+          <li><a href="about.html" class="nav-link active">About</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch color theme">
+          <span aria-hidden="true">&#9728;</span>
+          <span class="theme-label">Light Mode</span>
+        </button>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+        >
+          &#9776;
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <span class="section-subtitle">Our Platform</span>
+        <h1>About Movie Hub</h1>
+        <p>Movie Hub is an interactive movie discovery website built to help film fans find their next great watch quickly and effortlessly.</p>
+      </div>
+    </section>
+
+    <!-- Platform Features Overview -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-subtitle">What We Offer</span>
+            <h2 class="section-title">Key Interactive Features</h2>
+          </div>
+        </div>
+
+        <div class="about-grid">
+          <article class="info-card">
+            <div class="info-card-icon" aria-hidden="true">&#128269;</div>
+            <h3>Smart Search &amp; Genre Filters</h3>
+            <p>
+              Instantly search across movie titles, directors, and plot descriptions while narrowing results by genre or sorting by rating, release year, and title.
+            </p>
+          </article>
+
+          <article class="info-card">
+            <div class="info-card-icon" aria-hidden="true">&#9829;</div>
+            <h3>Persistent Watchlist</h3>
+            <p>
+              Save your favorite films to your personal Watchlist with a single click. Using browser Local Storage, your picks stay saved across sessions and page reloads.
+            </p>
+          </article>
+
+          <article class="info-card">
+            <div class="info-card-icon" aria-hidden="true">&#127769;</div>
+            <h3>Dark &amp; Light Cinema Themes</h3>
+            <p>
+              Switch seamlessly between Midnight Cinema (Dark Mode) and Daylight Matinee (Light Mode), with your preference remembered across every page.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Meet the Team Section (Editable Team Member Cards) -->
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-subtitle">Creators</span>
+            <h2 class="section-title">Project Team</h2>
+          </div>
+        </div>
+
+        <div class="team-grid">
+          <article class="team-card">
+            <div class="team-avatar">YM</div>
+            <h3>Youssef Mahmoud</h3>
+            <p class="team-role">Team Leader</p>
+          </article>
+
+          <article class="team-card">
+            <div class="team-avatar">OM</div>
+            <h3>Omar Mohammed</h3>
+            <p class="team-role">Team Member</p>
+          </article>
+
+          <article class="team-card">
+            <div class="team-avatar">AM</div>
+            <h3>Abd-Ilrahman Mahmoud</h3>
+            <p class="team-role">Team Member</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive FAQ Accordion (Show / Hide Feature) -->
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-subtitle">Questions &amp; Answers</span>
+            <h2 class="section-title">Frequently Asked Questions</h2>
+          </div>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item open">
+            <button type="button" class="faq-question">
+              <span>How does Movie Hub save my Watchlist without a backend server?</span>
+              <span class="faq-symbol" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              Movie Hub uses the browser's built-in <strong>localStorage</strong> API. Whenever you add or remove a movie, JavaScript converts your list of movie IDs to JSON and stores it locally in your browser.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question">
+              <span>Does my Dark or Light theme choice stay active when switching pages?</span>
+              <span class="faq-symbol" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              Yes! When you toggle between Dark Mode and Light Mode, your preference is saved under <code>movieHubTheme</code> in Local Storage and automatically applied whenever any page loads.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question">
+              <span>Can I combine Search and Genre filters at the same time?</span>
+              <span class="faq-symbol" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              Yes. On the Browse Movies page, selecting a genre button (such as Sci-Fi or Drama) and typing in the search bar filters the movie list using both conditions simultaneously.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand">
+            <span class="brand-icon" aria-hidden="true">&#127916;</span>
+            Movie<span>Hub</span>
+          </a>
+          <p class="footer-desc">
+            Your curated movie discovery guide. Explore acclaimed films across genres, check ratings and cast details, and save your personal watchlist.
+          </p>
+        </div>
+
+        <div>
+          <h4>Pages</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="browse.html">Browse Movies</a></li>
+            <li><a href="favorites.html">My Watchlist</a></li>
+            <li><a href="about.html">About &amp; Team</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Popular Genres</h4>
+          <ul class="footer-links">
+            <li><a href="browse.html?genre=Sci-Fi">Sci-Fi Movies</a></li>
+            <li><a href="browse.html?genre=Action">Action Movies</a></li>
+            <li><a href="browse.html?genre=Animation">Animated Films</a></li>
+            <li><a href="browse.html?genre=Drama">Top Dramas</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Movie Hub Team Project. Built with HTML, CSS &amp; JavaScript.</span>
+        <span>Idea 5: Movie Discovery Website</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
