@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Watchlist | Movie Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ==================== NAVIGATION BAR ==================== -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-icon" aria-hidden="true">&#127916;</span>
+        Movie<span>Hub</span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="browse.html" class="nav-link">Browse Movies</a></li>
+          <li>
+            <a href="favorites.html" class="nav-link active">
+              Watchlist <span class="fav-badge">0</span>
+            </a>
+          </li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch color theme">
+          <span aria-hidden="true">&#9728;</span>
+          <span class="theme-label">Light Mode</span>
+        </button>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+        >
+          &#9776;
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <span class="section-subtitle">Saved in Browser</span>
+        <h1>My Watchlist</h1>
+        <p>Movies you add to your favorites are stored in Local Storage, so they remain saved even after refreshing or closing the tab.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 2.25rem;">
+      <div class="container">
+        <!-- Toolbar shown when at least 1 favorite movie exists -->
+        <div class="watchlist-toolbar" id="favorites-toolbar" style="display: none;">
+          <p class="results-count" id="favorites-summary">Saved movies</p>
+          <button type="button" class="btn btn-danger-outline" id="clear-favorites-btn">
+            Clear All Watchlist
+          </button>
+        </div>
+
+        <!-- Saved Movies Grid -->
+        <div class="movie-grid" id="favorites-grid"></div>
+
+        <!-- Empty State shown when Watchlist is empty -->
+        <div class="empty-state" id="favorites-empty" style="display: none;">
+          <div class="empty-icon" aria-hidden="true">&#9825;</div>
+          <h3>Your Watchlist is Empty</h3>
+          <p>Explore our catalog and click "Add to Watchlist" on any movie you want to watch later.</p>
+          <a href="browse.html" class="btn btn-primary">Browse Movies &rarr;</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand">
+            <span class="brand-icon" aria-hidden="true">&#127916;</span>
+            Movie<span>Hub</span>
+          </a>
+          <p class="footer-desc">
+            Your curated movie discovery guide. Explore acclaimed films across genres, check ratings and cast details, and save your personal watchlist.
+          </p>
+        </div>
+
+        <div>
+          <h4>Pages</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="browse.html">Browse Movies</a></li>
+            <li><a href="favorites.html">My Watchlist</a></li>
+            <li><a href="about.html">About &amp; Team</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Popular Genres</h4>
+          <ul class="footer-links">
+            <li><a href="browse.html?genre=Sci-Fi">Sci-Fi Movies</a></li>
+            <li><a href="browse.html?genre=Action">Action Movies</a></li>
+            <li><a href="browse.html?genre=Animation">Animated Films</a></li>
+            <li><a href="browse.html?genre=Drama">Top Dramas</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Movie Hub Team Project. Built with HTML, CSS &amp; JavaScript.</span>
+        <span>Idea 5: Movie Discovery Website</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

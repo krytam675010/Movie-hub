@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Browse Movies | Movie Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ==================== NAVIGATION BAR ==================== -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-icon" aria-hidden="true">&#127916;</span>
+        Movie<span>Hub</span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="browse.html" class="nav-link active">Browse Movies</a></li>
+          <li>
+            <a href="favorites.html" class="nav-link">
+              Watchlist <span class="fav-badge">0</span>
+            </a>
+          </li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch color theme">
+          <span aria-hidden="true">&#9728;</span>
+          <span class="theme-label">Light Mode</span>
+        </button>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+        >
+          &#9776;
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <span class="section-subtitle">Full Catalog</span>
+        <h1>Explore Movies</h1>
+        <p>Search by title, director, or plot keywords, and filter movies by your favorite genre.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 2.25rem;">
+      <div class="container">
+        <!-- Search, Sort, and Category Filter Controls -->
+        <div class="controls-panel">
+          <div class="search-sort-row">
+            <div class="search-box">
+              <span class="search-icon" aria-hidden="true">&#128269;</span>
+              <input
+                type="text"
+                id="search-input"
+                class="search-input"
+                placeholder="Search movies by title, director, or description..."
+                aria-label="Search movies"
+              />
+              <button type="button" id="clear-search" class="clear-search-btn" aria-label="Clear search">
+                &#10005;
+              </button>
+            </div>
+
+            <div class="sort-wrapper">
+              <label for="sort-select" class="sort-label">Sort by:</label>
+              <select id="sort-select" class="sort-select">
+                <option value="default">Featured Order</option>
+                <option value="rating-desc">Highest Rated</option>
+                <option value="year-desc">Newest First</option>
+                <option value="title-asc">Title (A &ndash; Z)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="filter-row">
+            <div class="genre-filters" role="group" aria-label="Filter movies by genre">
+              <button type="button" class="filter-btn active" data-genre="All">All</button>
+              <button type="button" class="filter-btn" data-genre="Sci-Fi">Sci-Fi</button>
+              <button type="button" class="filter-btn" data-genre="Action">Action</button>
+              <button type="button" class="filter-btn" data-genre="Animation">Animation</button>
+              <button type="button" class="filter-btn" data-genre="Drama">Drama</button>
+              <button type="button" class="filter-btn" data-genre="Mystery">Mystery</button>
+              <button type="button" class="filter-btn" data-genre="Adventure">Adventure</button>
+            </div>
+
+            <span class="results-count" id="results-count">12 movies found</span>
+          </div>
+        </div>
+
+        <!-- Movie Cards Grid -->
+        <div class="movie-grid" id="browse-grid"></div>
+
+        <!-- Empty Search State (Shown when no movies match) -->
+        <div class="empty-state" id="browse-empty" style="display: none;">
+          <div class="empty-icon" aria-hidden="true">&#127902;</div>
+          <h3>No matching movies found</h3>
+          <p>Try adjusting your search keywords or switching back to all genres.</p>
+          <button type="button" class="btn btn-primary" id="reset-filters-btn">
+            Reset Search &amp; Filters
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand">
+            <span class="brand-icon" aria-hidden="true">&#127916;</span>
+            Movie<span>Hub</span>
+          </a>
+          <p class="footer-desc">
+            Your curated movie discovery guide. Explore acclaimed films across genres, check ratings and cast details, and save your personal watchlist.
+          </p>
+        </div>
+
+        <div>
+          <h4>Pages</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="browse.html">Browse Movies</a></li>
+            <li><a href="favorites.html">My Watchlist</a></li>
+            <li><a href="about.html">About &amp; Team</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Popular Genres</h4>
+          <ul class="footer-links">
+            <li><a href="browse.html?genre=Sci-Fi">Sci-Fi Movies</a></li>
+            <li><a href="browse.html?genre=Action">Action Movies</a></li>
+            <li><a href="browse.html?genre=Animation">Animated Films</a></li>
+            <li><a href="browse.html?genre=Drama">Top Dramas</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Movie Hub Team Project. Built with HTML, CSS &amp; JavaScript.</span>
+        <span>Idea 5: Movie Discovery Website</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
